@@ -1,9 +1,48 @@
-const AllBlogsPage = () => {
-  return (
-    <div className="py-30 px-4 max-w-7xl mx-auto">
-      <h2 className="text-center text-4xl">All Blogs</h2>
-    </div>
-  );
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+ import BlogCard from "@/components/modules/Blogs/BlogCard";
+
+ const AllBlogsPage = async () => {
+     const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_API}/post`, {
+         cache: "no-store",
+     });
+     const blogs = await res.json();
+     return (
+        <div className="py-30 px-4 max-w-7xl mx-auto">
+             <h2 className="text-center text-4xl">All Blogs</h2>
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 my-10 max-w-6xl mx-auto">
+                {blogs.map((blog: any) => (
+                    <BlogCard key={blog.id} post={blog}></BlogCard>
+                ))}
+             </div>
+        </div>
+     );
 };
 
 export default AllBlogsPage;
+
+
+// const AllBlogsPage = async () => {
+//   try {
+//     const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_API}/post`, { cache: "no-store" });
+//     if (!res.ok) throw new Error(`Failed to fetch posts: ${res.status}`);
+//     const { data: blogs } = await res.json();
+
+//     return (
+//       <div>
+//         <h1>All Blogs</h1>
+//         {blogs.map((blog: any) => (
+//           <div key={blog.id}>
+//             <h2>{blog.title}</h2>
+//             <p>{blog.content}</p>
+//           </div>
+//         ))}
+//       </div>
+//     );
+//   } catch (error) {
+//     console.error(error);
+//     return <div>Failed to load blogs.</div>;
+//   }
+// };
+
+// export default AllBlogsPage;
